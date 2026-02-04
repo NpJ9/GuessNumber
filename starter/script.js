@@ -3,18 +3,19 @@ let number = Math.floor(Math.random() * 20) + 1;
 let score = 20;
 let gameEnded = false;
 let highScore = 0;
-
-console.log('NUMBER IS' + number);
-// document.querySelector('.number').textContent = number;
+console.log(number);
+function displayMesssage(message) {
+  document.querySelector('.message').textContent = message;
+}
 
 document.querySelector('.check').addEventListener('click', function () {
   const guess = Number(document.querySelector('.guess').value);
   console.log(guess);
   if (!gameEnded === false) return;
   if (!guess) {
-    document.querySelector('.message').textContent = 'NO GUESS';
+    displayMesssage('NO GUESS');
   } else if (guess === number) {
-    document.querySelector('.message').textContent = 'GREAT GUESS';
+    displayMesssage('GREAT GUESS');
     document.querySelector('body').style.backgroundColor = 'green';
     document.querySelector('.number').style.width = '25rem';
     document.querySelector('.number').textContent = number;
@@ -23,27 +24,22 @@ document.querySelector('.check').addEventListener('click', function () {
       highScore = score;
       document.querySelector('.highscore').textContent = highScore;
     }
-  } else if (guess > number && score > 1) {
-    score--;
-    document.querySelector('.message').textContent = 'TOO HIGH';
-    document.querySelector('.score').textContent = score;
-  } else if (guess < number && score > 1) {
-    score--;
-    document.querySelector('.message').textContent = 'TOO LOW';
-    document.querySelector('.score').textContent = score;
+  } else if (guess !== number) {
+    if (score > 1) {
+      document.querySelector('.message').textContent =
+        guess > number ? 'Too high' : 'Too Low';
+      score--;
+      document.querySelector('.score').textContent = score;
+    }
   } else {
     document.querySelector('.score').textContent = 0;
-    document.querySelector('.message').textContent = 'YOU LOSE';
+    displayMesssage('You lose');
     gameEnded = true;
   }
 });
 
-// CONDENSE CHECKING INTO A SINGLE FUNCTION
-// BUILD RESET BUTTON
 document.querySelector('.btn-again').addEventListener('click', function () {
-  console.log('CLICKED AGAIN');
   number = Math.floor(Math.random() * 20) + 1;
-  console.log('NUMBER IS' + number);
   score = 20;
   gameEnded = false;
   document.querySelector('body').style.backgroundColor = 'black';
